@@ -11,6 +11,7 @@ class ResPartner(models.Model):
     appointment_ids = fields.One2many('calendar.event','customer_id',string='Appointment')
     appointment_count = fields.Char(string='Appointment History', compute='_compute_appointment_count')
     job_order_ids = fields.One2many('workshop.job.order','customer_id',string='Job Orders')
+    associated_product_ids = fields.Many2many('product.product', string='Associated Products')
 
     @api.depends('vehicle_ids')
     def _compute_vehicle_count(self):

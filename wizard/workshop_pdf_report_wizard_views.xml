@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="workshop_pdf_report_wizard_form_view" model="ir.ui.view">
+        <field name="name">workshop.pdf.report.wizard.form.view</field>
+        <field name="model">workshop.pdf.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="period_type"/>
+                        <field name="start_date" invisible="period_type != 'custom'"/>
+                        <field name="end_date" invisible="period_type != 'custom'"/>
+                    </group>
+                    <group>
+                        <field name="customer_id"/>
+                        <field name="vehicle_id"/>
+                    </group>
+                    <group>
+                        <field name="view_job_lines"/>
+                        <field name="company_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Print pdf" type="object" class="btn-primary" name="action_print_report"/>
+                    <button string="Print xlsx" type="object" class="btn-secondary" name="action_print_xlsx_report"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="workshop_pdf_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Print PDF Report</field>
+        <field name="res_model">workshop.pdf.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

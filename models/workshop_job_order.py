@@ -8,7 +8,7 @@ class WorkshopJobOrder(models.Model):
     _name = 'workshop.job.order'
     _description = 'Job Order'
     _rec_name = 'reference_number'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'portal.mixin']
     _order = 'reference_number desc'
 
     # === FIELDS === #
@@ -36,7 +36,7 @@ class WorkshopJobOrder(models.Model):
     total_amount = fields.Monetary(string='Total Amount', readonly=True, compute="_compute_total_amount", store=True)
     sale_order_count = fields.Char("Sale Orders", compute="_compute_sale_order_count")
     invoice_count = fields.Char("Invoices", compute="_compute_invoice_count")
-    job_type = fields.Char("Job Type", related='job_type_id.job_type_name', store=True)
+    job_type = fields.Char("Job Type Name", related='job_type_id.job_type_name', store=True)
     delivery_status = fields.Char("Delivery Status",readonly=True, copy=False, default='Pending')
     is_delivered = fields.Boolean("Delivered", default=False, copy=False)
     payment_state = fields.Selection([('paid','Paid'),('not_paid','Not Paid')],default='not_paid', copy=False)
@@ -44,10 +44,10 @@ class WorkshopJobOrder(models.Model):
     appointment_count= fields.Char(default='1', string='Appointment count')
     mail_sent = fields.Boolean(default=False)
 
+
     # === Many2one Fields === #
     currency_id = fields.Many2one('res.currency', string="Currency",
-                                  related='company_id.currency_id',
-                                  default=lambda self: self.env.company.currency_id.id)
+                                  related='company_id.currency_id')
     company_id = fields.Many2one('res.company', store=True, copy=False,
                                  string="Company",
                                  default=lambda self: self.env.company)
@@ -323,3 +323,7 @@ class WorkshopJobOrder(models.Model):
         ])
         for record in records:
             template.send_mail(record.id, force_send=True)
+            
+    def _get_name_portal_content_view(self):
+        self.ensure_one()
+        return "workshop.portal_content_work_order"

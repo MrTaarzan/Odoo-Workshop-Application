@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_job_history_pdf_template">
+            <t t-set="count" t-value="1"/>
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <h1 class="text-center">Job Order Report</h1>
+                        <hr/>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Customer: </strong>
+                                <span t-out="customer"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Vehicle: </strong>
+                                <span t-out="vehicle"/>
+                            </div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>From: </strong>
+                                <span t-out="from_date"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>To: </strong>
+                                <span t-out="to_date"/>
+                            </div>
+                        </div>
+                        <hr/>
+                        <t t-set="count" t-value="1"/>
+                        <t t-foreach="docs" t-as="rec">
+                            <div class="col-3">
+                                <h4><t t-out="count"/>) <span t-field="rec.reference_number"/></h4>
+                                <t t-set="count" t-value="count+1"/>
+                            </div>
+                            <div class="row mb-4">
+                                <t t-if="customer == 'All Customers'">
+                                    <div class="col-5">
+                                        <strong>Customer Name: </strong>
+                                        <span t-field="rec.customer_id.name"/>
+                                    </div>
+                                </t>
+                                <t t-if="vehicle == 'All Vehicles'">
+                                    <div class="col-3">
+                                        <strong>Vehicle: </strong>
+                                        <span t-field="rec.vehicle_id.license_plate"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-5">
+                                    <strong>Job Date: </strong>
+                                    <span t-field="rec.job_date"/>
+                                </div>
+                                <div class="col-3">
+                                    <strong>Job Status: </strong>
+                                    <span t-field="rec.job_status"/>
+                                </div>
+                                <div class="col-3">
+                                    <strong>Job Type: </strong>
+                                    <span t-field="rec.job_type_id.job_type_name"/>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-5">
+                                    <strong>Mechanics: </strong>
+                                    <t t-foreach="rec.mechanic_ids" t-as="mech">
+                                        <span t-field="mech.name"/>
+                                        <t t-if="not mech_last">, </t>
+                                    </t>
+                                </div>
+                                <div class="col-3">
+                                    <strong>Bay: </strong>
+                                    <span t-field="rec.workshop_bay_id.bay_name"/>
+                                </div>
+                                <div class="col-3">
+                                    <strong>Delivery Status: </strong>
+                                    <span t-field="rec.delivery_status"/>
+                                </div>
+                            </div>
+                            <t t-if="add_lines and rec.job_line_ids">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="4"><strong>Product</strong></th>
+                                            <th colspan="2"><strong>Unit Price</strong></th>
+                                            <th colspan="2"><strong>Quantity</strong></th>
+                                            <th colspan="2"><strong>Subtotal</strong></th>
+                                         </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="rec.job_line_ids" t-as="line">
+                                            <tr>
+                                                <td colspan="4"><span t-field="line.product_id"/> </td>
+                                                <td colspan="2"><span t-field="line.unit_price"/> </td>
+                                                <td colspan="2"><span t-field="line.quantity"/> </td>
+                                                <td colspan="2"><span t-field="line.line_subtotal"/> </td>
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td class="text-end" colspan="8"><strong>Total</strong></td>
+                                            <td colspan="2"><strong><span t-field="rec.total_amount"/></strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-if="not rec_last"><hr/></t>
+                        </t>
+                    </div>
+                </t>
+            </t>
+    </template>
+</odoo>

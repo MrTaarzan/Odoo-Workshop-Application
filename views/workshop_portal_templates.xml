@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="portal_my_home_menu_workshop" name="Portal layout: work order entries" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'works'" class="breadcrumb-item active">Work Orders</li>
+            <li t-if="page_name == 'work'" class="breadcrumb-item">
+                <a t-attf-href="/my/works">Work Orders</a>
+            </li>
+            <li t-if="page_name == 'work'" class="breadcrumb-item active">
+                <t t-out="work_order.reference_number"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_works" name="My Works">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Work Orders"/>
+            <t t-if="not grouped_work_orders">
+                <div class="alert alert-warning" role="alert">
+                    <p class="mb-0">There are no work orders.</p>
+                </div>
+            </t>
+            <t t-else="" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Reference</th>
+                        <th>Vehicle</th>
+                        <th>Date</th>
+                        <th>Work</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody t-foreach="grouped_work_orders" t-as="works">
+                    <tr name="groupby" t-if="not groupby == 'none'" class="table-light">
+                        <th colspan="6">
+                            <span t-if="groupby == 'job_status'" t-field="works[0].job_status"/>
+                            <span t-elif="groupby == 'vehicle_id'" t-field="works[0].vehicle_id.license_plate"/>
+                        </th>
+                    </tr>
+                    <t t-foreach="works" t-as="work">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/work/#{work.id}"><t t-out="work.reference_number"/></a>
+                            </td>
+                            <td>
+                                <span t-field="work.vehicle_id.license_plate"/>
+                            </td>
+                            <td>
+                                <span t-field="work.job_date" t-options="{'widget': 'date'}"/>
+                            </td>
+                            <td>
+                                <span t-field="work.job_type_id.job_type_name"/>
+                            </td>
+                            <td>
+                                <span t-if="work.job_status == 'invoiced'" class="badge rounded-pill text-bg-success">
+                                    <i class="oi oi-fw" data-icon="check_circle" aria-label="Completed" title="Completed" role="img"/>
+                                    <span class="d-none d-md-inline">Completed</span>
+                                </span>
+                                <span t-if="work.job_status == 'done'" class="badge rounded-pill text-bg-dark">
+                                    <i class="oi oi-fw" data-icon="check" aria-label="Done" title="Done" role="img"/>
+                                    <span class="d-none d-md-inline">Done</span>
+                                </span>
+                                <span t-if="work.job_status == 'in_progress'" class="badge rounded-pill text-bg-warning">
+                                    <i class="oi oi-fw" data-icon="schedule" aria-label="In Progress" title="In Progress" role="img"/>
+                                    <span class="d-none d-md-inline">In Progress</span>
+                                </span>
+                                <span t-if="work.job_status == 'confirmed'" class="badge rounded-pill text-bg-primary">
+                                    <i class="oi oi-fw" data-icon="verified" aria-label="Confirmed" title="Confirmed" role="img"/>
+                                    <span class="d-none d-md-inline">Confirmed</span>
+                                </span>
+                                <span t-if="work.job_status == 'quotation'" class="badge rounded-pill text-bg-info">
+                                    <i class="oi oi-fw" data-icon="arrow_forward" aria-label="Quotation" title="Quotation" role="img"/>
+                                    <span class="d-none d-md-inline">Quotation</span>
+                                </span>
+                                <span t-if="work.job_status == 'draft'" class="badge rounded-pill text-bg-secondary">
+                                    <i class="oi oi-fw" data-icon="warning" aria-label="Draft" title="Draft" role="img"/>
+                                    <span class="d-none d-md-inline">Draft</span>
+                                </span>
+                            </td>
+                            <td ><span t-field="work.total_amount" t-options="{'widget':'monetary'}"/> </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_work_order_form" name="Work Order" inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <div class="d-flex">
+                <div
+                        class="col-5 o_portal_sale_sidebar"
+                        t-att-data-order-amount-total="work_order.total_amount">
+                    <t t-set="title">
+                        <h3 t-field="work_order.total_amount" class="mb-1"/>
+                    </t>
+                    <t t-set="entries">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Billed To:</strong><br/>
+                                    <t t-out="work_order.customer_id.name"/> <br/>
+                                    <t t-out="work_order.customer_id.street"/><br/>
+                                    <t t-out="work_order.customer_id.city"/><br/>
+                                    Phone:<t t-out="work_order.customer_id.phone"/>
+                                </address>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Mail Address:</strong><br/>
+                                    <t t-out="work_order.customer_id.email"/> <br/>
+                                </address>
+                            </div>
+                            <div class="col-xs-6 text-right">
+                                <address>
+                                    <strong>Job Date:</strong><br/>
+                                    <t t-out="work_order.job_date"/>
+                                </address>
+                            </div>
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Vehicle Number:</strong><br/>
+                                    <t t-out="work_order.vehicle_id.license_plate"/>
+                                </address>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-call="portal.portal_record_sidebar"
+                       classes.f="col-lg-3 col-xl-3"
+                       title="title"
+                       subtitle="subtitle"
+                       entries="entries"/>
+
+                </div>
+                <div id="quote_content" class="col-12 col-lg-6 col-xl-8 mt-0">
+                    <div id="portal_sale_content">
+                        <div><t t-call="#{work_order._get_name_portal_content_view()}"/></div>
+                    </div>
+                </div>
+            </div>
+            </xpath>
+    </template>
+
+    <template id="portal_content_work_order" name="Work Order Portal Content">
+        <div id="introduction" class="p-3 p-lg-4 bg-100 border rounded-top">
+            <div class="d-flex flex-column flex-lg-row" id="intro_row">
+                <div class="d-flex flex-row flex-grow-1 flex-shrink-1 flex-basis-0 min-w-0">
+                    <div class="d-flex flex-column me-auto">
+                        <small>
+                            <span class="text-muted">
+                                Work Order for
+                            </span>
+                            <b t-out="work_order.customer_id.name"/> - <b t-out="work_order.vehicle_id.license_plate"/>
+                        </small>
+                        <h2 class="mb-0">
+                            <t t-out="work_order.reference_number"/>
+                        </h2>
+                        <div class="d-flex align-items-center gap-1 text-muted small flex-wrap">
+                            <span t-field="work_order.job_date" t-options='{"widget": "date"}' />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3 my-lg-4 mx-n3 mx-lg-n4"/>
+        </div>
+        <div id="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3>Order Summary</h3>
+                    <table class="table table-striped">
+                        <thead class="d-none d-lg-contents">
+                            <tr>
+                                <th><strong>#</strong></th>
+                                <th class="text-left"><strong>Product</strong></th>
+                                <th class="text-center"><strong>Qty</strong></th>
+                                <th class="text-center"><strong>Price</strong></th>
+                                <th class="text-center"><strong>Subtotal</strong></th>
+                            </tr>
+                        </thead>
+                        <t t-set="count" t-value="1"/>
+                        <tbody t-foreach="work_order.job_line_ids" t-as="line" class="sale_tbody">
+                            <tr>
+                                <td>
+                                    <span t-out="count"/>
+                                    <t t-set="count" t-value="count+1"/>
+                                </td>
+                                <td>
+                                    <strong><span t-field="line.product_id.product_tmpl_id.name"/> </strong>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.quantity"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.unit_price"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.line_subtotal"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tr>
+                            <td colspan="3">
+                            </td><td class="text-center"><strong>Total</strong></td>
+                            <td class="text-center"><strong><span t-field="work_order.total_amount"/> </strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </template>
+
+</odoo>

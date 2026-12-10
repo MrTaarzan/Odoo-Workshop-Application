@@ -2,7 +2,7 @@
 {
     'name': "Workshop",
     'version' : '20.0.1.0.0',
-    'depends' : ['base','mail','hr','sale','base_automation'],
+    'depends' : ['base','mail','hr','sale','base_automation','portal'],
     'summary' : 'An app for Workshop Management',
     'author' : 'Taarzan',
     'category' : 'Workshop',
@@ -20,8 +20,10 @@
         'data/workshop_bay_data.xml',
         'data/workshop_vehicle_make_data.xml',
         'data/mail_template_data.xml',
+        'report/workshop_job_history_template.xml',
         'data/ir_cron_data.xml',
         'data/base_automation_data.xml',
+        'data/portal_entry_data.xml',
         'views/workshop_job_type_views.xml',
         'views/workshop_bay_views.xml',
         'views/workshop_vehicle_make_views.xml',
@@ -33,6 +35,14 @@
         'views/calendar_views.xml',
         'views/workshop_job_line_views.xml',
         'views/workshop_report_views.xml',
+        'report/ir_actions_report.xml',
+        'wizard/workshop_pdf_report_wizard_views.xml',
         'views/workshop_menu.xml',
-    ]
+        'views/workshop_portal_templates.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'workshop/static/src/js/action_manager.js',
+        ],
+    },
 }

@@ -126,6 +126,8 @@
                 <filter string="Under Warranty" name="warranty_status" domain="[('warranty_status','=',True)]"/>
                 <filter string="Not Invoiced" name="not_invoiced" domain="[('job_status','!=','invoiced')]"/>
                 <filter string="Invoiced" name="is_invoiced" domain="[('job_status','=','invoiced')]"/>
+                <filter string="My Orders" name="my_job_orders" domain="[('customer_id', '=', uid)]"/>
+
                 <group>
                     <filter string="Job Status" name="job_status" context="{'group_by':'job_status'}"/>
                     <filter string="Job Type" name="job_type_id" context="{'group_by':'job_type_id'}"/>

@@ -10,5 +10,6 @@ class AccountMove(models.Model):
 
     def _get_invoice_in_payment_state(self):
         """Get the status of payment and update it"""
-        self.job_order_id.payment_state = 'paid'
+        if self.job_order_id:
+            self.job_order_id.payment_state = 'paid'
         return super()._get_invoice_in_payment_state()

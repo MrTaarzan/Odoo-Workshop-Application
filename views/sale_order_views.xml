@@ -7,8 +7,8 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@name='partner_details']" position="inside">
-                <field name="job_order_id" readonly="state != 'draft'"/>
-                <field name="vehicle_id"/>
+                <field name="job_order_id" readonly="state != 'draft'" invisible="not partner_id"/>
+                <field name="vehicle_id" invisible="not partner_id"/>
             </xpath>
         </field>
     </record>

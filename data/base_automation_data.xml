@@ -50,6 +50,5 @@ record.write({'mail_sent': True})
             <field name="filter_domain">[('appointment_confirm','=',True),('mail_sent','=',False)]</field>
             <field name="action_server_ids" eval="[Command.link(ref('action_server_mail_appointment_confirmation')), Command.link(ref('action_server_apppointment_confirmation_chatter'))]"/>
         </record>
-
     </data>
 </odoo>

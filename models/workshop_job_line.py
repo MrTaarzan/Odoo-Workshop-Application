@@ -7,17 +7,16 @@ class WorkshopJobLine(models.Model):
     _name = "workshop.job.line"
     _description = "Job Line"
 
-    job_order_id = fields.Many2one('workshop.job.order')
+    job_order_id = fields.Many2one('workshop.job.order', string='Job Order')
     product_id = fields.Many2one('product.product', required=True)
     quantity = fields.Float(string="Quantity")
     unit_price = fields.Float(string="Unit Price")
     company_id = fields.Many2one('res.company', store=True, copy=False,
                                  string="Company",
                                  default=lambda self: self.env.company)
-    currency_id = fields.Many2one('res.currency', string='Currency', related='company_id.currency_id',
-                                 default=lambda
-                                 self: self.env.company.currency_id.id)
-    line_subtotal = fields.Monetary(string="Sub Total", compute="_compute_line_subtotal" ,readonly=True)
+    currency_id = fields.Many2one('res.currency', string='Currency', related='job_order_id.currency_id',
+                                 store=True)
+    line_subtotal = fields.Monetary(string="Sub Total", compute="_compute_line_subtotal" ,readonly=True, store=True)
 
     @api.onchange('product_id')
     def _onchange_product_id(self):

@@ -18,7 +18,7 @@
                 <page name="Vehicles">
                     <field name="vehicle_ids"/>
                 </page>
-                <page name="Job Orders">
+                <page name="Job Orders" invisible="not job_order_ids">
                     <field name="job_order_ids" create="0"/>
                 </page>
             </xpath>

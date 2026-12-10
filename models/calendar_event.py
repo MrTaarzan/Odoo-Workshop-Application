@@ -9,7 +9,7 @@ class CalendarEvent(models.Model):
     allday = fields.Boolean(default=True)
     customer_id = fields.Many2one('res.partner', string='Customer', required=True, tracking=True)
     customer_phone = fields.Char(string="Phone", related='customer_id.phone')
-    vehicle_id = fields.Many2one('workshop.vehicle', string='Vehicle',
+    vehicle_id = fields.Many2one('workshop.vehicle', string='Vehicle', required=True,
                                  domain="[('vehicle_owner_id','=',customer_id)] if customer_id else []")
     job_order_ids = fields.One2many('workshop.job.order','appointment_id',string='Job Order',copy=False)
     appointment_confirm = fields.Boolean(default=False, tracking=True, copy=False)
@@ -17,6 +17,7 @@ class CalendarEvent(models.Model):
     customer_notes = fields.Text(string='Customer Notes', compute='_compute_customer_notes')
     company_id = fields.Many2one('res.company', string='Company')
     mail_sent = fields.Boolean(string='Mail Sent',default=False)
+    is_draft = fields.Boolean(default=True)
 
 
     @api.onchange('customer_id')

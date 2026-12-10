@@ -17,7 +17,7 @@
         Hello, <span style="font-weight: bold;" t-out="object.customer_id.name"/>
         <br/>
         Your work order for the vehicle <span style="font-weight: bold;" t-out="object.vehicle_id.license_plate"/>
-         with reference <span style="font-weight: bold;" t-out="object.reference_number"/> has been completed and is ready to be picked with the total amount of
+         with reference <span style="font-weight: bold;" t-out="object.reference_number"/> has been completed and is ready to be picked up, with total amount of
         <span style="font-weight: bold;" t-out="format_amount(object.total_amount, object.currency_id)"/>
     </p>
 </div>
@@ -38,7 +38,7 @@
     <p style="margin:0px; padding:0px;">
         Hello, <span style="font-weight:bold;" t-out="object.customer_id.name"/>
         <br/>
-        You Appointment has been confirmed for <span style="font-weight:bold;" t-out="object.start_date"/>. Please bring your vehicle on the same day.<br/>
+        Your Appointment has been confirmed for <span style="font-weight:bold;" t-out="object.start_date"/>. Please bring your vehicle on the same day.<br/>
         Thank You.
     </p>
 </div>
