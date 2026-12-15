@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    Workshop Orders Breadcrumbs-->
+     <template id="website_workshop_orders" name="Website layout: work orders" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'job_orders'" class="breadcrumb-item active">Work Orders</li>
+            <li t-if="page_name == 'job_orders'" class="breadcrumb-item">
+                <a t-attf-href="/workshop/job-orders">Work Orders</a>
+            </li>
+            <li t-if="page_name == 'job_order'" class="breadcrumb-item active">
+                <t t-out="order.reference_number"/>
+            </li>
+        </xpath>
+    </template>
+
+<!--    Workshop Orders List View-->
+    <template id="job_orders_list_template" name="Job Orders">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 text-center mt-5">
+                            <t t-if="not job_orders">
+                                <div class="alert alert-warning" role="alert">
+                                    <p class="mb-0">There are no work orders.</p>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <table class="table">
+                                    <thead>
+                                        <tr class="active">
+                                            <th>Reference</th>
+                                            <th>Date</th>
+                                            <th>Customer</th>
+                                            <th>Vehicle</th>
+                                            <th>Total Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody t-foreach="job_orders" t-as="order">
+                                        <tr>
+                                            <td>
+                                                <span t-field="order.reference_number"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="order.job_date"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="order.customer_id.name"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="order.vehicle_id.license_plate"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="order.total_amount"/>
+                                            </td>
+                                            <td>
+                                                <span t-if="order.job_status == 'invoiced'" class="badge rounded-pill text-bg-success">
+                                                    <i class="oi oi-fw" data-icon="check_circle" aria-label="Completed" title="Completed" role="img"/>
+                                                    <span class="d-none d-md-inline">Completed</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'done'" class="badge rounded-pill text-bg-dark">
+                                                    <i class="oi oi-fw" data-icon="check" aria-label="Done" title="Done" role="img"/>
+                                                    <span class="d-none d-md-inline">Done</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'in_progress'" class="badge rounded-pill text-bg-warning">
+                                                    <i class="oi oi-fw" data-icon="schedule" aria-label="In Progress" title="In Progress" role="img"/>
+                                                    <span class="d-none d-md-inline">In Progress</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'confirmed'" class="badge rounded-pill text-bg-primary">
+                                                    <i class="oi oi-fw" data-icon="verified" aria-label="Confirmed" title="Confirmed" role="img"/>
+                                                    <span class="d-none d-md-inline">Confirmed</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'quotation'" class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="arrow_forward" aria-label="Quotation" title="Quotation" role="img"/>
+                                                    <span class="d-none d-md-inline">Quotation</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'draft'" class="badge rounded-pill text-bg-secondary">
+                                                    <i class="oi oi-fw" data-icon="warning" aria-label="Draft" title="Draft" role="img"/>
+                                                    <span class="d-none d-md-inline">Draft</span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+<!--    Workshop Orders Form View Sidebar-->
+    <template id="portal_work_order_form" name="Work Order" inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <div class="d-flex">
+                <div
+                        class="col-5 o_portal_sale_sidebar"
+                        t-att-data-order-amount-total="work_order.total_amount">
+                    <t t-set="title">
+                        <h3 t-field="work_order.total_amount" class="mb-1"/>
+                    </t>
+                    <t t-set="entries">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Billed To:</strong><br/>
+                                    <t t-out="work_order.customer_id.name"/> <br/>
+                                    <t t-out="work_order.customer_id.street"/><br/>
+                                    <t t-out="work_order.customer_id.city"/><br/>
+                                    Phone:<t t-out="work_order.customer_id.phone"/>
+                                </address>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Mail Address:</strong><br/>
+                                    <t t-out="work_order.customer_id.email"/> <br/>
+                                </address>
+                            </div>
+                            <div class="col-xs-6 text-right">
+                                <address>
+                                    <strong>Job Date:</strong><br/>
+                                    <t t-out="work_order.job_date"/>
+                                </address>
+                            </div>
+                            <div class="col-xs-6">
+                                <address>
+                                    <strong>Vehicle Number:</strong><br/>
+                                    <t t-out="work_order.vehicle_id.license_plate"/>
+                                </address>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-call="portal.portal_record_sidebar"
+                       classes.f="col-lg-3 col-xl-3"
+                       title="title"
+                       subtitle="subtitle"
+                       entries="entries"/>
+
+                </div>
+                <div id="quote_content" class="col-12 col-lg-6 col-xl-8 mt-0">
+                    <div id="portal_sale_content">
+                        <div><t t-call="#{work_order._get_name_portal_content_view()}"/></div>
+                    </div>
+                </div>
+            </div>
+            </xpath>
+    </template>
+
+<!--    Workshop Orders Form View Content-->
+    <template id="portal_content_work_order" name="Work Order Portal Content">
+        <div id="introduction" class="p-3 p-lg-4 bg-100 border rounded-top">
+            <div class="d-flex flex-column flex-lg-row" id="intro_row">
+                <div class="d-flex flex-row flex-grow-1 flex-shrink-1 flex-basis-0 min-w-0">
+                    <div class="d-flex flex-column me-auto">
+                        <small>
+                            <span class="text-muted">
+                                Work Order for
+                            </span>
+                            <b t-out="work_order.customer_id.name"/> - <b t-out="work_order.vehicle_id.license_plate"/>
+                        </small>
+                        <h2 class="mb-0">
+                            <t t-out="work_order.reference_number"/>
+                        </h2>
+                        <div class="d-flex align-items-center gap-1 text-muted small flex-wrap">
+                            <span t-field="work_order.job_date" t-options='{"widget": "date"}' />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3 my-lg-4 mx-n3 mx-lg-n4"/>
+        </div>
+        <div id="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3>Order Summary</h3>
+                    <table class="table table-striped">
+                        <thead class="d-none d-lg-contents">
+                            <tr>
+                                <th><strong>#</strong></th>
+                                <th class="text-left"><strong>Product</strong></th>
+                                <th class="text-center"><strong>Qty</strong></th>
+                                <th class="text-center"><strong>Price</strong></th>
+                                <th class="text-center"><strong>Subtotal</strong></th>
+                            </tr>
+                        </thead>
+                        <t t-set="count" t-value="1"/>
+                        <tbody t-foreach="work_order.job_line_ids" t-as="line" class="sale_tbody">
+                            <tr>
+                                <td>
+                                    <span t-out="count"/>
+                                    <t t-set="count" t-value="count+1"/>
+                                </td>
+                                <td>
+                                    <strong><span t-field="line.product_id.product_tmpl_id.name"/> </strong>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.quantity"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.unit_price"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.line_subtotal"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tr>
+                            <td colspan="3">
+                            </td><td class="text-center"><strong>Total</strong></td>
+                            <td class="text-center"><strong><span t-field="work_order.total_amount"/> </strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </template>
+
+<!--    Workshop Appointment-->
+    <template id="appointments_template" name="Appointment">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 text-center mt-5">
+                            <h2>Book an Appointment</h2>
+                            <section>
+                                <div class="container">
+                                    <form id="appointment_form" action="/workshop/appointment/submit" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="row">
+                                                <div class="mb-3 col-lg-6">
+                                                    <label class='form-label' style="width: 200px" for="customer_id">Name</label>
+                                                    <select id="customer_id" class="form-select" name="customer_id" required="required">
+                                                        <option value="">Select Customer ...</option>
+                                                        <t t-foreach="customers" t-as="customer">
+                                                            <option t-att-value="customer.id">
+                                                                <t t-out="customer.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="mb-3 col-lg-6">
+                                                    <label style="width: 200px" class="form-label" for="contact2">Phone Number</label>
+                                                    <input id="contact2" class="form-control" type="tel" placeholder="+1 5555555556" name="phone" required="required"/>
+                                                </div>
+                                                <div class="mb-3 col-lg-6">
+                                                    <label style="width: 200px" class="form-label" for="contact3">Email</label>
+                                                    <input id="contact3" class="form-control" type="email" placeholder="example@mail.com" name="email_from" required="required"/>
+                                                </div>
+                                                <div class="mb-3 col-lg-6">
+                                                    <label class="form-label" style="width: 200px" for="vehicle_id">Vehicle</label>
+                                                    <select id="vehicle_id" class="form-select" name="vehicle_id" required="required">
+                                                        <option value="">Select Vehicle ...</option>
+                                                        <t t-foreach="vehicles" t-as="vehicle">
+                                                            <option t-att-value="vehicle.id">
+                                                                <t t-out="vehicle.license_plate"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="mb-3 col-lg-6">
+                                                    <label style="width: 200px" class="form-label" for="contact6">Date</label>
+                                                    <input id="contact6" class="form-control" type="date" name="subject" required="required"/>
+                                                </div>
+                                                <div class="mb-3 col-6">
+                                                    <label style="width: 200px" class="form-label" for="contact5">Issue/Service</label>
+                                                    <input id="contact5" class="form-control" type="text" placeholder="Describe your Issue faced/ Mention service" name="subject" required=""/>
+                                                </div>
+                                                <div class="mb-0 py-2 col-12 text-end">
+                                                    <div style="width: 200px;"/>
+                                                    <a href="/workshop/create-partner" class="btn btn-primary">Create Customer</a>
+                                                    <button type="submit" class="btn btn-success">Book Appointment</button><br/>
+                                                    <span class="small form-text text-muted">We'll respond in 1-2 days.</span>
+                                                </div>
+                                            </div>
+                                    </form>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+<!--    Workshop Appointment Confirmed-->
+    <template id="appointment_confirmed_template" name="Appointment Thank You">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 text-center mt-5">
+                            <h2>Appointment Confirmed</h2>
+                            <p>Appointment scheduled successfully</p> <br/>
+                            <a href="/workshop/appointment" class="btn btn-primary">Go Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+<!--    Create Partner/Vehicle-->
+    <template id="create_partner" name="Create Customer">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 mt-5">
+                            <h2>Create Customer</h2>
+                            <section name="Customer">
+                                <div class="container">
+                                    <form id="create_partner_form" action="/workshop/save-partner" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="" data-success-page="">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="mb-3 col-lg-6">
+                                            <label class='form-label' style="width: 200px" for="customer_id">Name</label>
+                                            <input class="form-control" type="text" placeholder="John Doe" name="name" required="required"/>
+                                        </div>
+                                        <div class="mb-3 col-lg-6">
+                                            <label style="width: 200px" class="form-label" for="contact2">Phone Number</label>
+                                            <input id="contact2" class="form-control" type="tel" placeholder="+1 555-555-5556" name="phone" required="required"/>
+                                        </div>
+                                        <div class="mb-3 col-lg-6">
+                                            <label style="width: 200px" class="form-label" for="contact3">Email</label>
+                                            <input id="contact3" class="form-control" type="email" placeholder="example@mail.com" name="email" required="required"/>
+                                        </div>
+                                        <div class="mb-3 col-lg-6">
+                                            <label style="width: 200px" class="form-label" for="vehicle1">Vehicle No.</label>
+                                            <input id="vehicle1" class="form-control" type="text" placeholder="RC-1234" name="license_plate" required="required"/>
+                                        </div>
+                                        <div class="mb-3 col-lg-6">
+                                            <label style="width: 200px" class="form-label" for="vehicle2">Vehicle VIN</label>
+                                            <input id="vehicle2" class="form-control" type="text" placeholder="2HBFC13821M000023" name="vin_num" required="required"/>
+                                        </div>
+                                        <div class="mb-0 py-2 col-12 text-end" data-name="Submit Button">
+                                            <div style="width: 200px;"/>
+                                            <a href="/workshop/appointment" class="btn btn-light">Cancel</a>
+                                            <button class="btn btn-primary" type="submit">Save and Go Back</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

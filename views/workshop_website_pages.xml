@@ -1,0 +1,14 @@
+<odoo>
+    <record id="appointment_confirmed" model="website.page">
+            <field name="name">Appointment Confirmed</field>
+            <field name="type">qweb</field>
+            <field name="url">/workshop/appointment-confirmed</field>
+            <field name="website_indexed" eval="False"/>
+            <field name="is_published">True</field>
+            <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="key">workshop.appointment_confirm</field>
+            <field name="arch" type="xml">
+                <t t-call="workshop.appointment_confirmed_template"/>
+            </field>
+        </record>
+    </odoo>
