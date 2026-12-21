@@ -1,1 +1,1 @@
-from . import workshop_pdf_report_wizard
+from . import workshop_report_wizard

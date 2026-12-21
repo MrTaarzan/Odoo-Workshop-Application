@@ -1,44 +1,105 @@
 from odoo import http, fields
 from odoo.http import request
+from odoo.orm.commands import Command
 
 
 class WorkshopOnlineController(http.Controller):
 	
 	@http.route('/workshop/job-orders', type='http', auth='user', website=True)
 	def job_orders_page(self, **kwargs):
+		"""Work Orders List View"""
 		job_orders = request.env['workshop.job.order'].search([])
-		return request.render('workshop.job_orders_list_template',{
+		values={
 			'job_orders': job_orders,
+			'page_name': 'orders',
+		}
+		return request.render('workshop.job_orders_list_template', values)
+	
+	@http.route('/workshop/job-orders/<model("workshop.job.order"):order_id>', type='http', auth='user', website=True)
+	def single_order_page(self, order_id, **kwargs):
+		"""Work Order Form View"""
+		order = request.env['workshop.job.order'].browse(order_id)
+		values = {
+			'order': order.id,
+			'page_name': 'order',
+		}
+		return request.render('workshop.website_job_order_form', values)
+	
+	@http.route('/workshop/job-orders/create-order', type='http', auth='user', website=True)
+	def create_job_order(self,customer_id=None):
+		"""Create Work Order Page"""
+		customers = request.env['res.partner'].search([('vehicle_ids','!=',False)])
+		vehicles = request.env['workshop.vehicle'].search([])
+		mechanics = request.env['hr.employee'].search([])
+		job_types = request.env['workshop.job.type'].search([])
+		bays = request.env['workshop.bay'].search([('bay_status','!=','closed')])
+		values={
+			'customers': customers,
+			'vehicles': vehicles,
+			'mechanics': mechanics,
+			'job_types': job_types,
+			'bays': bays,
+		}
+		return request.render('workshop.create_order_template',values)
+	
+	@http.route('/workshop/job-orders/save-order', type='http', auth='user', website=True)
+	def save_order(self, **kwargs):
+		"""Create and save Work order"""
+		values={}
+		raw_ids = request.httprequest.form.getlist('mechanic_ids')
+		mech_ids = [int(i) for i in raw_ids]
+		print(raw_ids)
+		for key,val in kwargs.items():
+			if key == 'mechanic_ids':
+				continue
+			else:
+				values.update({
+					key:val
+				})
+		
+		values.update({
+			'mechanic_ids': [Command.set(mech_ids)],
 		})
+		record = request.env['workshop.job.order'].create(values)
+		return request.redirect(f'/workshop/job-orders/{record.id}')
 	
 	@http.route('/workshop/appointment', type='http', auth='user', website=True)
 	def appointments_page(self, **kwargs):
-		customers = request.env['res.partner'].search([])
+		"""Create Appointment Page"""
+		customers = request.env['res.partner'].search([('vehicle_ids','!=',False)])
 		vehicles = request.env['workshop.vehicle'].search([])
-		values ={}
-		values.update({
+		values ={
 			'customers': customers,
 			'vehicles': vehicles,
-		})
+		}
 		return request.render('workshop.appointments_template',values)
 	
 	@http.route('/workshop/appointment/submit', type='http', auth='user', website=True)
-	def appointment_submit(self, **post):
-		print('submit')
+	def appointment_submit(self, **kwargs):
+		"""Appointment Creation"""
+		values={}
+		for key,val in kwargs.items():
+			values.update({
+				key:val,
+			})
+		record = request.env['calendar.event'].create(values)
 		return request.redirect('/workshop/appointment-confirmed')
 	
 	@http.route('/workshop/appointment-confirmed', type='http', auth='user', website=True)
-	def appointment_confirmed_page(self, **kwargs):
+	def appointment_confirmed_page(self):
+		"""Appointment Created Page"""
 		print('thankyou')
-		return request.render('workshop.appointment_confirmed')
+		return request.render('workshop.appointment_confirmed_template')
 	
 	@http.route('/workshop/create-partner', type='http', auth='user', website=True)
-	def create_customer(self, **kwargs):
+	def create_customer(self):
+		"""Create partner page"""
 		print('create')
-		return request.render('workshop.create_partner')
+		return request.render('workshop.create_partner_template')
 	
 	@http.route('/workshop/save-partner', methods=['POST'], type='http', auth='user', website=True)
 	def save_customer(self, **kwargs):
+		"""Create a new customer"""
 		partner_values={}
 		vehicle_values={}
 		

@@ -37,7 +37,7 @@
         'views/workshop_job_line_views.xml',
         'views/workshop_report_views.xml',
         'report/ir_actions_report.xml',
-        'wizard/workshop_pdf_report_wizard_views.xml',
+        'wizard/workshop_report_wizard_views.xml',
         'views/workshop_menu.xml',
         'views/workshop_portal_templates.xml',
         'views/workshop_website_pages.xml',
@@ -46,6 +46,11 @@
     'assets': {
         'web.assets_backend': [
             'workshop/static/src/js/action_manager.js',
+        ],
+        'web.assets_frontend': [
+            'workshop/static/src/js/workshop_form_interaction.js',
+            'workshop/static/src/js/demo.js',
+            
         ],
     },
 }

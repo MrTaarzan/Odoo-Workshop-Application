@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <data noupdate="1">
+    <data noupdate="0">
         <record id="menu_workshop_job_orders" model="website.menu">
             <field name="name">Workshop</field>
             <field name="url">/workshop/job-orders</field>
             <field name="parent_id" ref="website.main_menu"/>
-            <field name="sequence" type="int">30</field>
+            <field name="sequence" type="int">50</field>
         </record>
 
         <record id="menu_workshop_appointments" model="website.menu">
             <field name="name">Appointment</field>
             <field name="url">/workshop/appointment</field>
             <field name="parent_id" ref="website.main_menu"/>
-            <field name="sequence" type="int">50</field>
+            <field name="sequence" type="int">60</field>
         </record>
     </data>
 </odoo>

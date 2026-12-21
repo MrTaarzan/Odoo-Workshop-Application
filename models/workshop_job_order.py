@@ -14,7 +14,7 @@ class WorkshopJobOrder(models.Model):
     # === FIELDS === #
     reference_number = fields.Char('Reference Number', default=lambda self: _('Draft'),
                                    readonly=True, copy=False)
-    customer_phone_number = fields.Char(string='Customer Phone')
+    customer_phone_number = fields.Char(string='Customer Phone', related='customer_id.phone',readonly=False)
     odometer_reading = fields.Integer("Odometer Reading", related="vehicle_id.odometer_reading",
                                       readonly=False)
     job_date = fields.Date(string='Job Date', default= fields.Date.context_today,required=True)
@@ -98,9 +98,8 @@ class WorkshopJobOrder(models.Model):
     def _onchange_customer_id(self):
         """Adds customer phone number if available and resets vehicle selection if needed"""
         if self.vehicle_id.vehicle_owner_id != self.customer_id:
-            self.vehicle_id, self.customer_phone_number = None, None
-        if self.customer_id:
-            self.customer_phone_number = self.customer_id.phone
+            self.vehicle_id = None
+        
         if self.appointment_id.customer_id != self.customer_id :
             self.appointment_id = None
 

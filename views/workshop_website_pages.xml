@@ -1,14 +1,66 @@
 <odoo>
-    <record id="appointment_confirmed" model="website.page">
-            <field name="name">Appointment Confirmed</field>
-            <field name="type">qweb</field>
-            <field name="url">/workshop/appointment-confirmed</field>
-            <field name="website_indexed" eval="False"/>
-            <field name="is_published">True</field>
-            <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
-            <field name="key">workshop.appointment_confirm</field>
-            <field name="arch" type="xml">
-                <t t-call="workshop.appointment_confirmed_template"/>
-            </field>
-        </record>
-    </odoo>
+    <record id="work_orders_list_page" model="website.page">
+        <field name="name">Work Orders</field>
+        <field name="type">qweb</field>
+        <field name="url">/workshop/job-orders</field>
+        <field name="website_indexed" eval="False"/>
+        <field name="is_published">True</field>
+        <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="key">workshop.work_orders_list</field>
+        <field name="arch" type="xml">
+            <t t-call="workshop.job_orders_list_template"/>
+        </field>
+    </record>
+
+    <record id="create_work_order_page" model="website.page">
+        <field name="name">Create Order</field>
+        <field name="type">qweb</field>
+        <field name="url">/workshop/job-orders/create-order</field>
+        <field name="website_indexed" eval="False"/>
+        <field name="is_published">True</field>
+        <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="key">workshop.create_order</field>
+        <field name="arch" type="xml">
+            <t t-call="workshop.create_order_template"/>
+        </field>
+    </record>
+
+    <record id="appointment_page" model="website.page">
+        <field name="name">Appointment</field>
+        <field name="type">qweb</field>
+        <field name="url">/workshop/appointment</field>
+        <field name="website_indexed" eval="False"/>
+        <field name="is_published">True</field>
+        <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="key">workshop.appointment</field>
+        <field name="arch" type="xml">
+            <t t-call="workshop.appointments_template"/>
+        </field>
+    </record>
+
+    <record id="appointment_confirmed_page" model="website.page">
+        <field name="name">Appointment Confirmed</field>
+        <field name="type">qweb</field>
+        <field name="url">/workshop/appointment-confirmed</field>
+        <field name="website_indexed" eval="False"/>
+        <field name="is_published">True</field>
+        <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="key">workshop.appointment_confirm</field>
+        <field name="arch" type="xml">
+            <t t-call="workshop.appointment_confirmed_template"/>
+        </field>
+    </record>
+
+    <record id="create_partner_page" model="website.page">
+        <field name="name">Create Partner</field>
+        <field name="type">qweb</field>
+        <field name="url">/workshop/create-partner</field>
+        <field name="website_indexed" eval="False"/>
+        <field name="is_published">True</field>
+        <field name="published_date" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="key">workshop.create_partner</field>
+        <field name="arch" type="xml">
+            <t t-call="workshop.create_partner"/>
+        </field>
+    </record>
+</odoo>
