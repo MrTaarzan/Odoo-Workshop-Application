@@ -17,11 +17,12 @@ class WorkshopVehicle(models.Model):
     vehicle_color = fields.Char(string='Vehicle Color')
     odometer_reading = fields.Integer(string='Odometer Reading', tracking=True)
     active = fields.Boolean('Active', default=True)
-    job_order_count = fields.Char(string='Job Orders', compute='_compute_job_order_count')
+    job_order_count = fields.Char(string='Job Orders', compute='_compute_job_order_count', store=True)
     vehicle_make = fields.Many2one('workshop.vehicle.make',string='Make', tracking=True)
     vehicle_owner_id = fields.Many2one('res.partner',
                                        string='Vehicle Owner', tracking=True,
                                        required=True)
+    image_1920 = fields.Image('Vehicle Image')
     job_order_ids = fields.One2many('workshop.job.order', 'vehicle_id', string="Job order")
     _check_license_plate = models.Constraint(
         'UNIQUE(license_plate)', 'License Plate must be unique'

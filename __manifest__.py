@@ -42,6 +42,7 @@
         'views/workshop_portal_templates.xml',
         'views/workshop_website_pages.xml',
         'views/workshop_website_templates.xml',
+        'views/snippets/website_snippet_template.xml',
     ],
     'assets': {
         'web.assets_backend': [
@@ -49,6 +50,8 @@
         ],
         'web.assets_frontend': [
             'workshop/static/src/js/workshop_form_interaction.js',
+            'workshop/static/src/xml/top_vehicles_content.xml',
+            'workshop/static/src/js/top_vehicles.js',
             'workshop/static/src/js/demo.js',
             
         ],

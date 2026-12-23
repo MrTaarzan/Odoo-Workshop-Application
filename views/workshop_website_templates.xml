@@ -1,5 +1,129 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+    <!--   Top Vehicle Form View-->
+    <template id="top_vehicle_template" name="Top Vehicle">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="col-xs-6 ms-5 mt-3 mb-3">
+                    <a href="/"><span class="fw-bold">Home</span></a><b> / </b><t t-out="vehicle.license_plate"/>
+                </div>
+                <div class="container d-flex flex">
+                    <div class="container mt-5 ms-5 mb-5">
+                        <div class="custom_container">
+                            <div class="col-12">
+                                <h2><t t-out="vehicle.license_plate"/></h2>
+                                <hr style="width:80%;"/>
+                            </div>
+                            <div class="d-flex">
+                                <div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Owner: </strong>
+                                            <t t-out="vehicle.vehicle_owner_id.name"/>
+                                        </address>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>VIN: </strong>
+                                            <span t-field="vehicle.vin_num"/>
+                                        </address>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Make: </strong>
+                                            <span t-field="vehicle.vehicle_make.vehicle_make"/>
+                                        </address>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Model: </strong>
+                                            <span t-field="vehicle.vehicle_model"/>
+                                        </address>
+                                    </div>
+                                </div>
+                                <div class="ms-5">
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Model Year: </strong>
+                                            <span t-field="vehicle.model_year"/>
+                                        </address>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Odometer Reading: </strong>
+                                            <span t-field="vehicle.odometer_reading"/>
+                                        </address>
+                                    </div>
+                                    <div class="col-xs-6">
+                                        <address>
+                                            <strong>Colour: </strong>
+                                            <span t-field="vehicle.vehicle_color"/>
+                                        </address>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <t t-if="vehicle.job_order_ids">
+                            <hr style="width:80%;"/>
+                            <t t-set="count" t-value="1"/>
+                            <div class="container">
+                                <h4>Orders: </h4>
+                                <table class="table table-borderless">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Ref</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="vehicle.job_order_ids" t-as="order">
+                                            <tr>
+                                                <td><t t-out="count"/><t t-set="count" t-value="count+1"/> </td>
+                                                <td><a t-attf-href="/top-vehicles/#{order.id}"><t t-out="order.reference_number"/></a> </td>
+                                                <td><span t-field="order.job_date"/> </td>
+                                                <td>
+                                                <span t-if="order.job_status == 'invoiced'" class="badge rounded-pill text-bg-success">
+                                                    <i class="oi oi-fw" data-icon="check_circle" aria-label="Completed" title="Completed" role="img"/>
+                                                    <span class="d-none d-md-inline">Completed</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'done'" class="badge rounded-pill text-bg-dark">
+                                                    <i class="oi oi-fw" data-icon="check" aria-label="Done" title="Done" role="img"/>
+                                                    <span class="d-none d-md-inline">Done</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'in_progress'" class="badge rounded-pill text-bg-warning">
+                                                    <i class="oi oi-fw" data-icon="schedule" aria-label="In Progress" title="In Progress" role="img"/>
+                                                    <span class="d-none d-md-inline">In Progress</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'confirmed'" class="badge rounded-pill text-bg-primary">
+                                                    <i class="oi oi-fw" data-icon="verified" aria-label="Confirmed" title="Confirmed" role="img"/>
+                                                    <span class="d-none d-md-inline">Confirmed</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'quotation'" class="badge rounded-pill text-bg-info">
+                                                    <i class="oi oi-fw" data-icon="arrow_forward" aria-label="Quotation" title="Quotation" role="img"/>
+                                                    <span class="d-none d-md-inline">Quotation</span>
+                                                </span>
+                                                <span t-if="order.job_status == 'draft'" class="badge rounded-pill text-bg-secondary">
+                                                    <i class="oi oi-fw" data-icon="warning" aria-label="Draft" title="Draft" role="img"/>
+                                                    <span class="d-none d-md-inline">Draft</span>
+                                                </span>
+                                            </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="container">
+                        <img t-if="vehicle.image_1920" t-attf-src="/web/image/workshop.vehicle/{{vehicle.id}}/image_1920" class="rounded d-block w-100 mt-5" t-att-alt="vehicle.license_plate"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
     <!--    Workshop Orders List View-->
     <template id="job_orders_list_template" name="Job Orders">
         <t t-call="website.layout">
@@ -89,7 +213,12 @@
                 <div id="wrap" class="oe_structure d-flex flex">
                     <div class="container mb-2" style="width:60%;">
                         <div class="col-xs-6 ms-5 mt-3 mb-3">
-                            <a href="/workshop/job-orders"><span class="fw-bold">Orders</span></a><b> / </b><t t-out="order.reference_number"/>
+                            <t t-if="page_name == 'order'">
+                                <a href="/workshop/job-orders"><span class="fw-bold">Orders</span></a><b> / </b><t t-out="order.reference_number"/>
+                            </t>
+                            <t t-else="page_name == 'top_vehicle_order'">
+                                <a t-attf-href="/top_vehicles/{{order.vehicle_id.license_plate}}"><span class="fw-bold">Vehicle</span></a><b> / </b><t t-out="order.reference_number"/>
+                            </t>
                         </div>
                         <div class="row ms-5">
                             <div class="col-12 mt-5">

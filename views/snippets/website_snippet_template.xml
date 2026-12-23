@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="vehicle_highlight_template" name="Vehicle Highlight">
+        <section class="vehicles_section">
+            <div id="carouselExampleCaptions" class="carousel slide">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="/workshop/static/src/img/toyota_corolla.jpeg" class="d-block w-100" alt="Corolla"/>
+                  <div class="carousel-caption d-none d-md-block text-light bg-dark">
+                    <h5>First slide label</h5>
+                    <p>Some representative placeholder content for the first slide.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="vehicle_highlight_snippet" inherit_id="website.snippets" name="Vehicle Highlight Snippet">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t t-snippet="workshop.vehicle_highlight_template" t-thumbnail="/workshop/static/src/img/image.jpg"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="workshop.vehicle_highlight_template"/>
+        </xpath>
+    </template>
+</odoo>

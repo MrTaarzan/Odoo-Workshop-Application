@@ -29,6 +29,7 @@
                             <field string="Service History" name="job_order_count" widget="statinfo"/>
                         </button>
                     </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
                     <h1><field name="license_plate" placeholder="Enter License Plate"/></h1><br/>
                     <group>
                         <group>
