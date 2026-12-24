@@ -613,4 +613,24 @@
             </div>
         </t>
     </template>
+
+<!--Product List eCommerce Inherited-->
+    <template id="workshop_product_list_ecommerce" name="eCommerce Product List" inherit_id="website_sale.products_item">
+        <xpath expr="//div[hasclass('o_wsale_product_information')]" position="inside">
+            <t t-if="product.spare_type" t-call="workshop.spare_type_badge"/>
+        </xpath>
+    </template>
+
+<!--Spare Type Badge Template-->
+    <template id="spare_type_badge" name="Spare Type Badge">
+        <t t-set="badge_offset" t-value="badge_offset or '2'"/>
+        <t t-set="badge_classes" t-valuef="position-absolute end-0 z-1 text-bg-primary mt-{{badge_offset}} me-{{badge_offset}}"/>
+        <t t-set="spare_label" t-value="product.spare_type"/>
+        <small
+            t-attf-class="o_unpublished_badge badge bg-black-75 shadow-sm {{badge_classes}}"
+            t-att-title="is_minimal_badge and spare_label or ''"
+        >
+            <i t-attf-class="text-bg-primary" aria-hidden="true" data-icon="block"/><span t-field="product.spare_type"/>
+        </small>
+    </template>
 </odoo>

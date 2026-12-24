@@ -1,5 +1,4 @@
 from odoo import models,api
-from odoo.exceptions import ValidationError
 
 
 class WorkshopJobReport(models.AbstractModel):
@@ -8,6 +7,7 @@ class WorkshopJobReport(models.AbstractModel):
 	
 	@api.model
 	def _get_report_values(self, docids,data=None):
+		"""Get Report Values"""
 		job_ids = data.get('job_ids')
 		jobs = self.env['workshop.job.order'].browse(job_ids)
 		return {

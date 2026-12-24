@@ -35,6 +35,7 @@
         'views/workshop_job_order_views.xml',
         'views/calendar_views.xml',
         'views/workshop_job_line_views.xml',
+        'views/product_template_views.xml',
         'views/workshop_report_views.xml',
         'report/ir_actions_report.xml',
         'wizard/workshop_report_wizard_views.xml',

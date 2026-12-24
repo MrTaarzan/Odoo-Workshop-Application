@@ -9,3 +9,4 @@ from . import sale_order
 from . import account_move
 from . import workshop_vehicle_make
 from . import calendar_event
+from . import product_template
