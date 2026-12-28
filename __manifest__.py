@@ -36,6 +36,7 @@
         'views/calendar_views.xml',
         'views/workshop_job_line_views.xml',
         'views/product_template_views.xml',
+        'receipt/pos_order_receipt.xml',
         'views/workshop_report_views.xml',
         'report/ir_actions_report.xml',
         'wizard/workshop_report_wizard_views.xml',
@@ -53,8 +54,11 @@
             'workshop/static/src/js/workshop_form_interaction.js',
             'workshop/static/src/xml/top_vehicles_content.xml',
             'workshop/static/src/js/top_vehicles.js',
-            'workshop/static/src/js/demo.js',
-            
+        ],
+        'point_of_sale._assets_pos': [
+            'web/static/src/module_loader.js',
+            'workshop/static/src/js/orderline.js',
+			'workshop/static/src/xml/pos_screen.xml',
         ],
     },
 }

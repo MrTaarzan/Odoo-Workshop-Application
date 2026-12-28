@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="workshop.pos_orderline_receipt_information_inherit" inherit_id="point_of_sale.pos_orderline_receipt_information">
+        <xpath expr="//span[@name='standard-unit-price']" position="before">
+            <t t-set="val" t-value="line['spare_type']"/>
+            <span class="badge text-bg-primary ms-2" name="spare-type" t-if="line['spare_type']">
+                <t t-if="val == 'genuine'">Genuine</t>
+                <t t-if="val == 'oem_oes'">OEM/OES</t>
+                <t t-if="val == 'aftermarket'">Aftermarket</t>
+            </span>
+            <br/>
+        </xpath>
+    </template>
+</odoo>

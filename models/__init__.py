@@ -10,3 +10,5 @@ from . import account_move
 from . import workshop_vehicle_make
 from . import calendar_event
 from . import product_template
+from . import pos_order_line
+from . import product_product
